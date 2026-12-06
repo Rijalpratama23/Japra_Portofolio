@@ -129,6 +129,13 @@ function setLanguage(lang) {
     }
   });
 
+  document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-aria-label');
+    if (dict[key] !== undefined) {
+      el.setAttribute('aria-label', dict[key]);
+    }
+  });
+
   // 3) Update label kecil di tombol (nampilin bahasa AKTIF)
   if (langLabel) {
     langLabel.textContent = lang.toUpperCase();
@@ -152,10 +159,40 @@ document.addEventListener('DOMContentLoaded', () => {
   setLanguage(currentLang);
 });
 
+const submenuToggles = document.querySelectorAll('[data-submenu-toggle]');
+
+function setSubmenuOpen(toggle, isOpen) {
+  const submenu = document.getElementById(toggle.getAttribute('aria-controls'));
+  if (!submenu) return;
+
+  toggle.setAttribute('aria-expanded', String(isOpen));
+  submenu.hidden = !isOpen;
+}
+
+function closeSubmenus(exceptToggle = null) {
+  submenuToggles.forEach((toggle) => {
+    if (toggle !== exceptToggle) {
+      setSubmenuOpen(toggle, false);
+    }
+  });
+}
+
+submenuToggles.forEach((toggle) => {
+  toggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    closeSubmenus(toggle);
+    setSubmenuOpen(toggle, !isOpen);
+  });
+});
+
 function closeMobileNav() {
   navbarMobile.classList.remove('open');
   body.classList.remove('overflow-hidden');
   hamburgerMenu.setAttribute('aria-expanded', 'false');
+  navbarMobile.setAttribute('aria-hidden', 'true');
+  navbarMobile.inert = true;
+  closeSubmenus();
 }
 
 hamburgerMenu.addEventListener('click', (event) => {
@@ -165,6 +202,8 @@ hamburgerMenu.addEventListener('click', (event) => {
   if (isOpen) {
     closeMobileNav();
   } else {
+    navbarMobile.inert = false;
+    navbarMobile.setAttribute('aria-hidden', 'false');
     navbarMobile.classList.add('open');
     body.classList.add('overflow-hidden');
     hamburgerMenu.setAttribute('aria-expanded', 'true');
@@ -173,15 +212,36 @@ hamburgerMenu.addEventListener('click', (event) => {
 
 // Tutup menu ketika klik di luar
 document.addEventListener('click', (event) => {
+  submenuToggles.forEach((toggle) => {
+    if (!toggle.contains(event.target)) {
+      setSubmenuOpen(toggle, false);
+    }
+  });
+
   if (!navbarMobile.contains(event.target) && !hamburgerMenu.contains(event.target)) {
     closeMobileNav();
   }
 });
 
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    const openToggle = Array.from(submenuToggles).find((toggle) => toggle.getAttribute('aria-expanded') === 'true');
+    if (openToggle) {
+      setSubmenuOpen(openToggle, false);
+      openToggle.focus();
+      return;
+    }
+  }
+
   if (event.key === 'Escape' && navbarMobile.classList.contains('open')) {
     closeMobileNav();
     hamburgerMenu.focus();
+  }
+});
+
+window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+  if (event.matches) {
+    closeMobileNav();
   }
 });
 
@@ -269,12 +329,13 @@ function filterProjects(category, btnElement) {
 
 // update link aktif
 const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('#home, #about, #skill, #portofolio, #contact');
+const sections = document.querySelectorAll('#home, #about, #experiences, #certifications, #skill, #portofolio, #contact');
 
 function setActiveNav(targetSectionId) {
   navLinks.forEach((link) => {
     const target = link.dataset.section;
-    if (target === targetSectionId) {
+    const isAboutGroupActive = target === 'about' && ['experiences', 'certifications'].includes(targetSectionId);
+    if (target === targetSectionId || isAboutGroupActive) {
       link.classList.add('text-yellow-300', 'font-semibold', 'active');
       link.classList.remove('text-neutral-900', 'dark:text-white');
     } else {

@@ -241,7 +241,7 @@
       }
 
       #portofolio .project-photo-card__link {
-        color: inherit;
+        color: var(--accent);
         text-decoration: none;
       }
 
@@ -380,6 +380,28 @@
         transform: translateX(-50%);
       }
 
+      @media (min-width: 768px) {
+        #navbarDesktop {
+          display: flex;
+        }
+
+        #hamburgerMenu,
+        #navbarMobile {
+          display: none;
+        }
+      }
+
+      @media (min-width: 768px) and (max-width: 1023.98px) {
+        #navbarDesktop {
+          display: none;
+        }
+
+        #hamburgerMenu,
+        #navbarMobile {
+          display: flex;
+        }
+      }
+
       #navbarControls {
         padding-right: 1rem;
       }
@@ -391,7 +413,87 @@
       #navbarDesktop .nav-link {
         padding: 0.5rem 0.75rem;
         border-radius: 9999px;
+        min-height: 44px;
         white-space: nowrap;
+        cursor: pointer;
+      }
+
+      #navbarMobile .nav-link {
+        cursor: pointer;
+      }
+
+      #navbarDesktop .nav-dropdown {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-dropdown-toggle {
+        display: inline-flex;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 9999px;
+        background: transparent;
+        color: var(--accent);
+        cursor: pointer;
+        transition: color 180ms ease, background-color 180ms ease;
+      }
+
+      .nav-dropdown-toggle:hover,
+      .nav-dropdown-toggle:active {
+        color: var(--accent);
+        background-color: var(--bg-b);
+      }
+
+      .nav-dropdown-toggle:focus-visible,
+      .nav-submenu-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .nav-dropdown-toggle[aria-expanded='true'] [data-submenu-icon] {
+        transform: rotate(180deg);
+      }
+
+      [data-submenu-icon] {
+        transition: transform 180ms ease;
+      }
+
+      #navbarDesktop .nav-dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.35rem);
+        left: 0;
+        z-index: 60;
+        min-width: 13rem;
+        padding: 0.5rem;
+        border: 1px solid var(--bg-b);
+        border-radius: 0.875rem;
+        background-color: var(--bg-a);
+        box-shadow: 0 12px 24px rgb(15 23 42 / 0.14);
+        list-style: none;
+      }
+
+      .nav-submenu-link {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        padding: 0.625rem 0.75rem;
+        border-radius: 0.625rem;
+        color: inherit;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 180ms ease, background-color 180ms ease;
+      }
+
+      .nav-submenu-link:hover,
+      .nav-submenu-link:active,
+      .nav-submenu-link.active {
+        color: var(--accent);
+        background-color: var(--bg-b);
       }
 
       #navbarDesktop .nav-link.active:not(.nav-contact-cta) {
@@ -403,15 +505,18 @@
       }
 
       #hamburgerMenu {
-        width: 44px;
+        width: auto;
+        min-width: 44px;
         height: 44px;
-        padding: 0;
+        padding-inline: 0.5rem;
         border: 0;
         background: transparent;
       }
 
       #home,
       #about,
+      #experiences,
+      #certifications,
       #skill,
       #portofolio,
       #contact {
@@ -424,6 +529,8 @@
         left: 0;
         right: auto;
         width: 220px;
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
         transform: translateY(-50%) translateX(-100%);
         transform-origin: left center;
         z-index: 1000;
@@ -432,6 +539,231 @@
 
       #navbarMobile.open {
         transform: translateY(-50%) translateX(0);
+      }
+
+      #navbarMobile .nav-dropdown {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px;
+        align-items: center;
+      }
+
+      #navbarMobile .nav-dropdown > .nav-link {
+        min-height: 44px;
+      }
+
+      #navbarMobile .nav-dropdown-toggle {
+        width: 44px;
+        height: 44px;
+      }
+
+      #navbarMobile .nav-dropdown-menu {
+        grid-column: 1 / -1;
+        margin: 0.25rem 0 0 0.75rem;
+        padding-left: 0.75rem;
+        border-left: 1px solid var(--bg-b);
+        list-style: none;
+      }
+
+      #navbarMobile .nav-submenu-link {
+        padding-inline: 0.75rem;
+      }
+
+      #navbarMobile .nav-link {
+        min-height: 44px;
+      }
+
+      #navbarMobile .nav-dropdown-menu[hidden] {
+        display: none;
+      }
+
+      #experiences,
+      #certifications {
+        padding: 4rem 1rem;
+      }
+
+      .experience-content {
+        width: 100%;
+        max-width: 64rem;
+        margin-inline: auto;
+      }
+
+      .dark #experiences {
+        --experience-section-background: #0b0d12;
+        --experience-heading-color: #f8fafc;
+        --experience-body-color: #d4d4d8;
+        --experience-muted-color: #a1a1aa;
+        background-color: var(--experience-section-background);
+      }
+
+      #experiences {
+        --experience-section-background: var(--bg-b);
+        --experience-heading-color: #0f172a;
+        --experience-body-color: #334155;
+        --experience-muted-color: #475569;
+        background-color: var(--experience-section-background);
+      }
+
+      .experience-heading {
+        margin-bottom: 2rem;
+      }
+
+      @media (max-width: 767.98px) {
+        .experience-heading {
+          position: sticky;
+          top: calc(6.75rem + env(safe-area-inset-top, 0px));
+          z-index: 30;
+          margin-bottom: 3rem;
+          margin-inline: -1rem;
+          padding: 0.75rem 1rem 1rem;
+          background-color: var(--experience-section-background);
+        }
+      }
+
+      .experience-title {
+        color: var(--accent);
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .experience-tagline {
+        margin-top: 0.5rem;
+        color: var(--experience-muted-color);
+        font-size: 0.95rem;
+      }
+
+      .experience-list {
+        display: grid;
+        gap: 3rem;
+      }
+
+      .experience-item {
+        display: grid;
+        min-width: 0;
+        gap: 0.75rem;
+      }
+
+      .experience-meta {
+        min-width: 0;
+      }
+
+      .experience-company,
+      .experience-role {
+        color: var(--experience-heading-color);
+        font-weight: 700;
+      }
+
+      .experience-company {
+        font-size: 1rem;
+        line-height: 1.35;
+      }
+
+      .experience-period,
+      .experience-location {
+        color: var(--experience-muted-color);
+        font-size: 0.875rem;
+        line-height: 1.45;
+      }
+
+      .experience-period {
+        margin-top: 0.35rem;
+      }
+
+      .experience-location {
+        margin-top: 0.15rem;
+      }
+
+      .experience-role {
+        font-size: 1.125rem;
+        line-height: 1.35;
+      }
+
+      .experience-description,
+      .experience-highlights {
+        color: var(--experience-body-color);
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+
+      .experience-description {
+        margin-top: 0.5rem;
+      }
+
+      .experience-highlights {
+        margin: 0.5rem 0 0;
+        padding-left: 1.1rem;
+      }
+
+      .experience-highlights li {
+        padding-left: 0.15rem;
+      }
+
+      .experience-highlights li + li {
+        margin-top: 0.45rem;
+      }
+
+      .experience-highlights li::marker {
+        color: var(--accent);
+      }
+
+      .certifications-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .certifications-summary {
+        max-width: 42rem;
+        margin-top: 1rem;
+      }
+
+      .certifications-link {
+        min-height: 44px;
+      }
+
+      @media (min-width: 768px) {
+        #experiences,
+        #certifications {
+          padding: 6rem 5rem;
+        }
+
+        .experience-heading {
+          margin-bottom: 2.5rem;
+        }
+
+        .experience-item {
+          grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 2.5fr);
+          gap: 2rem;
+        }
+
+        .certifications-layout {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      @media (min-width: 640px) and (max-width: 767.98px) {
+        #experiences,
+        #certifications {
+          padding-inline: 2.5rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nav-dropdown-toggle,
+        [data-submenu-icon],
+        .nav-submenu-link,
+        #navbarMobile {
+          transition: none;
+        }
+
+        .experience-heading {
+          position: static;
+          top: auto;
+        }
       }
 
       /* Label kode bahasa (EN/ID) di tombol toggle bahasa */
@@ -561,7 +893,16 @@
                 <a href="#home" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="home" data-i18n="nav_home">Home</a>
               </li>
               <li>
-                <a href="#about" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="about" data-i18n="nav_about">About</a>
+                <div class="nav-dropdown">
+                  <a href="#about" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="about" data-i18n="nav_about">About</a>
+                  <button type="button" class="nav-dropdown-toggle" data-submenu-toggle aria-expanded="false" aria-controls="about-submenu-desktop" data-i18n-aria-label="nav_about_submenu" aria-label="Open About submenu">
+                    <i class="fa-solid fa-chevron-down text-xs" data-submenu-icon aria-hidden="true"></i>
+                  </button>
+                  <ul id="about-submenu-desktop" class="nav-dropdown-menu text-neutral-900 dark:text-white" hidden>
+                    <li><a href="#experiences" class="nav-submenu-link nav-link" data-section="experiences" data-i18n="nav_experiences">Experiences</a></li>
+                    <li><a href="#certifications" class="nav-submenu-link nav-link" data-section="certifications" data-i18n="nav_certifications">Certifications</a></li>
+                  </ul>
+                </div>
               </li>
               <li>
                 <a href="#skill" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="skill" data-i18n="nav_skill">Skill</a>
@@ -601,17 +942,24 @@
           </button>
         </div>
 
-        <nav id="navbarMobile" aria-label="Mobile navigation" class="linknavigasi fixed md:hidden top-1/2 left-0 z-50 shadow-2xl flex-col accent-shadow-hover bg-a w-[220px] rounded-xl transition-transform duration-300 ease-in-out">
+        <nav id="navbarMobile" aria-label="Mobile navigation" aria-hidden="true" inert class="linknavigasi fixed md:hidden top-1/2 left-0 z-50 shadow-2xl flex-col accent-shadow-hover bg-a w-[220px] rounded-xl transition-transform duration-300 ease-in-out">
           <ul class="block p-5 ml-0">
             <li class="mt-4 lg:mx-6">
               <a href="#home" data-section="home" class="nav-link font-bold flex items-center gap-3 text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300"
                 ><i class="fa-solid fa-house text-xl font-semibold flex items-center"></i><span data-i18n="nav_home">Home</span></a
               >
             </li>
-            <li class="mt-8 lg:mx-6">
+            <li class="nav-dropdown mt-8 lg:mx-6">
               <a href="#about" data-section="about" class="nav-link font-bold text-neutral-900 dark:text-white flex items-center gap-3 text-base lg:text-lg hover-accent transition-colors duration-300"
-                ><i class="fa-solid fa-address-card text-xl font-semibold flex items-center"></i><span data-i18n="nav_about">About</span></a
+                ><i class="fa-solid fa-address-card text-xl font-semibold flex items-center" aria-hidden="true"></i><span data-i18n="nav_about">About</span></a
               >
+              <button type="button" class="nav-dropdown-toggle" data-submenu-toggle aria-expanded="false" aria-controls="about-submenu-mobile" data-i18n-aria-label="nav_about_submenu" aria-label="Open About submenu">
+                <i class="fa-solid fa-chevron-down text-xs" data-submenu-icon aria-hidden="true"></i>
+              </button>
+              <ul id="about-submenu-mobile" class="nav-dropdown-menu text-neutral-900 dark:text-white" hidden>
+                <li><a href="#experiences" class="nav-submenu-link nav-link" data-section="experiences" data-i18n="nav_experiences">Experiences</a></li>
+                <li><a href="#certifications" class="nav-submenu-link nav-link" data-section="certifications" data-i18n="nav_certifications">Certifications</a></li>
+              </ul>
             </li>
             <li class="mt-8 lg:mx-6">
               <a href="#skill" data-section="skill" class="nav-link font-bold flex items-center gap-3 text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300"
@@ -633,6 +981,7 @@
       </div>
     </header>
 
+    <main>
     <!-- HERO SECTION -->
     <section id="home" class="mx-auto h-screen md:h-screen pt-32 md:pt-52 px-4 sm:px-10 md:px-20 bg-b transition-colors duration-300">
       <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
@@ -670,7 +1019,7 @@
     </section>
 
     <!-- ABOUT SECTION -->
-    <div id="about" class="mx-auto min-h-screen pt-28 pb-16 px-4 sm:px-10 md:px-20 bg-a transition-colors duration-300">
+    <section id="about" class="mx-auto min-h-screen pt-28 pb-16 px-4 sm:px-10 md:px-20 bg-a transition-colors duration-300">
       <h2 class="text-center font-bold text-2xl md:text-3xl text-neutral-900 dark:text-white" data-reveal><span class="accent-text" data-i18n="about_title_accent">About</h2>
       <div class="container mx-auto mt-10 md:mt-20 flex flex-col md:flex-row justify-between items-center gap-8 md:gap-13">
         <div class="content-img w-48 h-48 md:w-auto md:h-auto shadow-2xl border-2 accent-border accent-shadow-hover transition-all duration-300 delay-100 rounded-full group" data-reveal>
@@ -681,16 +1030,84 @@
             Hello, I am Rijal Pratama, a Fullstack Developer with 3 years of experience building modern web applications. I work across frontend and backend development, with skills in HTML, CSS, JavaScript, React.js, Next.js, Laravel, and PHP, as well as Tailwind CSS and Bootstrap 5. I am ready to work in a team and eager to keep learning and growing in web development.
           </p>
           <div class="flex flex-col md:flex-row flex-wrap justify-center md:justify-start items-center gap-3 md:gap-4 lg:gap-5 mt-6 md:mt-8">
-            <a href="https://drive.google.com/drive/u/0/folders/1pPpFARP7Zv202-p2O3iYO0zLhXxXHtb7" target="_blank" class="group w-full md:w-auto"
-              ><button class="w-full md:w-auto text-base md:text-lg font-bold accent-bg p-2 md:p-3 rounded-lg cursor-pointer transition-colors duration-300" data-i18n="about_download_cv">Download CV!</button></a
-            >
-            <a href="https://drive.google.com/drive/folders/1h_k-FJF2ZJFt8JD8dKY8oBlPnsef8SIE?hl=ID" target="_blank" class="group w-full md:w-auto">
-              <button class="w-full md:w-auto text-base md:text-lg font-bold accent-bg p-2 md:p-3 rounded-lg cursor-pointer transition-colors duration-300" data-i18n="sertifications">Sertifications!</button>
-            </a>
+            <a href="https://drive.google.com/drive/u/0/folders/1pPpFARP7Zv202-p2O3iYO0zLhXxXHtb7" target="_blank" rel="noopener noreferrer" class="group w-full md:w-auto text-center text-base md:text-lg font-bold accent-bg p-3 rounded-lg cursor-pointer transition-colors duration-300" data-i18n="about_download_cv">Download CV!</a>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <section id="experiences" class="bg-b transition-colors duration-300">
+      <div class="experience-content">
+        <header class="experience-heading" data-reveal>
+          <h2 class="experience-title" data-i18n="experiences_title">Experience</h2>
+          <p class="experience-tagline" data-i18n="experiences_tagline">Where I work and what I do there.</p>
+        </header>
+        <div class="experience-list">
+          <article class="experience-item" data-reveal>
+            <div class="experience-meta">
+              <h3 class="experience-company" data-i18n="experience_sukarobot_company">PT Suka Teknologi Global / Sukarobot Academy</h3>
+              <p class="experience-period" data-i18n="experience_sukarobot_period">Aug 2026 to Jan 2027</p>
+              <p class="experience-location" data-i18n="experience_sukarobot_location">Sukabumi, West Java</p>
+            </div>
+            <div class="experience-detail">
+              <h3 class="experience-role" data-i18n="experience_sukarobot_role">IT Staff Intern</h3>
+              <p class="experience-description" data-i18n="experience_sukarobot_summary">PT Suka Teknologi Global / Sukarobot Academy works in IT and provides training in robotics, programming, and basic IoT.</p>
+              <ul class="experience-highlights">
+                <li data-i18n="experience_sukarobot_highlight_1">Managed the Sukarobot Academy management system, added features, and debugged issues.</li>
+                <li data-i18n="experience_sukarobot_highlight_2">Trained learners in programming and basic IoT.</li>
+                <li data-i18n="experience_sukarobot_highlight_3">Designed Sukarobot Academy's internal certification management system.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item" data-reveal>
+            <div class="experience-meta">
+              <h3 class="experience-company" data-i18n="experience_jerbee_company">PT Jerbee Indonesia</h3>
+              <p class="experience-period" data-i18n="experience_jerbee_period">Feb 2026 to Jul 2026</p>
+              <p class="experience-location" data-i18n="experience_jerbee_location">Bandung, West Java</p>
+            </div>
+            <div class="experience-detail">
+              <h3 class="experience-role" data-i18n="experience_jerbee_role">Fullstack Development Intern</h3>
+              <p class="experience-description" data-i18n="experience_jerbee_summary">PT Jerbee Indonesia is an IT company working in web development, networking, and open-source technology solutions since 2005.</p>
+              <ul class="experience-highlights">
+                <li data-i18n="experience_jerbee_highlight_1">Designed Nutrifit, a web-based education and consultation system.</li>
+                <li data-i18n="experience_jerbee_highlight_2">Managed data in Excel and supported customer service.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item" data-reveal>
+            <div class="experience-meta">
+              <h3 class="experience-company" data-i18n="experience_bps_company">Badan Pusat Statistik (BPS) Kota Sukabumi</h3>
+              <p class="experience-period" data-i18n="experience_bps_period">Aug 2025 to Sep 2025</p>
+              <p class="experience-location" data-i18n="experience_bps_location">Sukabumi, West Java</p>
+            </div>
+            <div class="experience-detail">
+              <h3 class="experience-role" data-i18n="experience_bps_role">UI/UX Designer</h3>
+              <p class="experience-description" data-i18n="experience_bps_summary">Completed a one-month field placement at BPS Sukabumi City from August 14 to September 14, 2025.</p>
+              <ul class="experience-highlights">
+                <li data-i18n="experience_bps_highlight_1">Designed responsive application interfaces that were ready for implementation.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="bg-a transition-colors duration-300">
+      <div class="certifications-content" data-reveal>
+        <p class="text-sm md:text-base font-semibold text-neutral-600 dark:text-gray-300" data-i18n="certifications_tagline">Training and credentials</p>
+        <div class="certifications-layout">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white"><span class="accent-text" data-i18n="certifications_title">Certifications</span></h2>
+            <p class="certifications-summary text-base md:text-lg leading-relaxed text-neutral-700 dark:text-white" data-i18n="certifications_intro">View my certificates and learning credentials in the collection.</p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1h_k-FJF2ZJFt8JD8dKY8oBlPnsef8SIE?hl=ID" target="_blank" rel="noopener noreferrer" class="certifications-link inline-flex items-center gap-3 rounded-lg accent-bg px-5 py-3 text-base font-bold transition-colors duration-300 cursor-pointer">
+            <span data-i18n="certifications_link">View certificates</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-sm" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- SKILL SECTION -->
     <div id="skill" class="mx-auto min-h-screen pt-28 pb-16 px-4 bg-b sm:px-10 md:px-20 transition-colors duration-300">
       <div class="block justify-center">
@@ -1002,7 +1419,7 @@
   <div class="max-w-7xl mx-auto md:flex md:items-stretch justify-center gap-8 p-4 md:p-8 rounded-xl">
     <!-- Form -->
     <div class="w-full md:w-1/2 bg-a p-8 rounded-xl shadow-lg mb-8 md:mb-0 transition-colors duration-300" data-reveal>
-      <h3 class="text-neutral-900 dark:text-white font-medium" data-i18n="contact_subtitle">Contact Us</h3>
+      <h3 class="text-neutral-900 dark:text-white font-medium" data-i18n="contact_subtitle">Contact Me</h3>
       <h2 class="text-3xl font-bold text-neutral-900 dark:text-white mb-6" data-i18n="contact_heading">Get In Touch</h2>
 
       <form id="contact-form" class="p-6 rounded-lg space-y-4">
@@ -1116,6 +1533,8 @@
     </div>
   </div>
 </div>
+
+    </main>
 
       <!-- FOOTER SECTION -->
     <footer class="footer">

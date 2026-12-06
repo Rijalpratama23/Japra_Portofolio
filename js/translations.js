@@ -5,6 +5,9 @@ const translations = {
     // Navbar
     nav_home: 'Home',
     nav_about: 'About',
+    nav_about_submenu: 'Open About submenu',
+    nav_experiences: 'Experiences',
+    nav_certifications: 'Certifications',
     nav_skill: 'Skill',
     nav_portofolio: 'Portofolio',
     nav_contact: 'Contact',
@@ -20,7 +23,37 @@ const translations = {
     about_desc:
       'Hello, I am Rijal Pratama, a Fullstack Developer with 3 years of experience building modern web applications. I work across frontend and backend development, with skills in HTML, CSS, JavaScript, React.js, Next.js, Laravel, and PHP, as well as Tailwind CSS and Bootstrap 5. I am ready to work in a team and eager to keep learning and growing in web development.',
     about_download_cv: 'Download CV!',
-    sertifications: 'Sertifications!',
+
+    // Experiences
+    experiences_tagline: 'Where I work and what I do there.',
+    experiences_title: 'Experience',
+    experience_sukarobot_company: 'PT Suka Teknologi Global / Sukarobot Academy',
+    experience_sukarobot_period: 'Aug 2026 to Jan 2027',
+    experience_sukarobot_location: 'Sukabumi, West Java',
+    experience_sukarobot_role: 'IT Staff Intern',
+    experience_sukarobot_summary: 'PT Suka Teknologi Global / Sukarobot Academy works in IT and provides training in robotics, programming, and basic IoT.',
+    experience_sukarobot_highlight_1: 'Managed the Sukarobot Academy management system, added features, and debugged issues.',
+    experience_sukarobot_highlight_2: 'Trained learners in programming and basic IoT.',
+    experience_sukarobot_highlight_3: "Designed Sukarobot Academy's internal certification management system.",
+    experience_jerbee_company: 'PT Jerbee Indonesia',
+    experience_jerbee_period: 'Feb 2026 to Jul 2026',
+    experience_jerbee_location: 'Bandung, West Java',
+    experience_jerbee_role: 'Fullstack Development Intern',
+    experience_jerbee_summary: 'PT Jerbee Indonesia is an IT company working in web development, networking, and open-source technology solutions since 2005.',
+    experience_jerbee_highlight_1: 'Designed Nutrifit, a web-based education and consultation system.',
+    experience_jerbee_highlight_2: 'Managed data in Excel and supported customer service.',
+    experience_bps_company: 'Badan Pusat Statistik (BPS) Kota Sukabumi',
+    experience_bps_period: 'Aug 2025 to Sep 2025',
+    experience_bps_location: 'Sukabumi, West Java',
+    experience_bps_role: 'UI/UX Designer',
+    experience_bps_summary: 'Completed a one-month field placement at BPS Sukabumi City from August 14 to September 14, 2025.',
+    experience_bps_highlight_1: 'Designed responsive application interfaces that were ready for implementation.',
+
+    // Certifications
+    certifications_tagline: 'Training and credentials',
+    certifications_title: 'Certifications',
+    certifications_intro: 'My certificates are available in this Google Drive folder.',
+    certifications_link: 'View certificates',
 
     // Skill
     skill_tagline: '~skills and tools that I have mastered~',
@@ -59,8 +92,8 @@ const translations = {
 
     // Contact
     contact_title_accent: 'Contact',
-    contact_title_rest: 'Us',
-    contact_subtitle: 'Contact Us',
+    contact_title_rest: 'Me',
+    contact_subtitle: 'Contact Me',
     contact_heading: 'Get In Touch',
     form_name_label: 'Name :',
     form_name_placeholder: 'Your Name...',
@@ -84,6 +117,9 @@ const translations = {
     // Navbar
     nav_home: 'Beranda',
     nav_about: 'Tentang',
+    nav_about_submenu: 'Buka submenu Tentang',
+    nav_experiences: 'Pengalaman',
+    nav_certifications: 'Sertifikasi',
     nav_skill: 'Keahlian',
     nav_portofolio: 'Portofolio',
     nav_contact: 'Kontak',
@@ -99,7 +135,37 @@ const translations = {
     about_desc:
       'Halo, saya Rijal Pratama, seorang Fullstack Developer dengan pengalaman 3 tahun dalam membangun aplikasi web modern. Saya mengerjakan pengembangan frontend dan backend, dengan keahlian HTML, CSS, JavaScript, React.js, Next.js, Laravel, dan PHP, serta Tailwind CSS dan Bootstrap 5. Saya siap bekerja dalam tim dan terus belajar serta berkembang di bidang pengembangan web.',
     about_download_cv: 'Unduh CV!',
-    sertifications: 'Sertifikat!',
+
+    // Experiences
+    experiences_tagline: 'Tempat saya bekerja dan hal yang saya kerjakan.',
+    experiences_title: 'Pengalaman Kerja',
+    experience_sukarobot_company: 'PT Suka Teknologi Global / Sukarobot Academy',
+    experience_sukarobot_period: 'Agustus 2026 sampai Januari 2027',
+    experience_sukarobot_location: 'Sukabumi, Jawa Barat',
+    experience_sukarobot_role: 'Magang Staf IT',
+    experience_sukarobot_summary: 'PT Suka Teknologi Global / Sukarobot Academy bergerak di bidang IT serta pelatihan robotik, pemrograman, dan basic IoT.',
+    experience_sukarobot_highlight_1: 'Mengelola sistem manajemen Sukarobot Academy, menambah fitur, dan melakukan debugging.',
+    experience_sukarobot_highlight_2: 'Menjadi trainer pemrograman dan basic IoT.',
+    experience_sukarobot_highlight_3: 'Merancang sistem manajemen sertifikasi internal Sukarobot Academy.',
+    experience_jerbee_company: 'PT Jerbee Indonesia',
+    experience_jerbee_period: 'Februari 2026 sampai Juli 2026',
+    experience_jerbee_location: 'Bandung, Jawa Barat',
+    experience_jerbee_role: 'Magang Pengembangan Fullstack',
+    experience_jerbee_summary: 'PT Jerbee Indonesia adalah perusahaan IT yang bergerak di bidang pengembangan web, jaringan, dan solusi teknologi berbasis open source sejak 2005.',
+    experience_jerbee_highlight_1: 'Merancang Nutrifit, sistem edukasi dan konsultasi berbasis web.',
+    experience_jerbee_highlight_2: 'Mengelola data menggunakan Excel dan mendukung layanan pelanggan.',
+    experience_bps_company: 'Badan Pusat Statistik (BPS) Kota Sukabumi',
+    experience_bps_period: 'Agustus 2025 sampai September 2025',
+    experience_bps_location: 'Sukabumi, Jawa Barat',
+    experience_bps_role: 'Desainer UI/UX',
+    experience_bps_summary: 'Saya menjalani Praktik Kerja Lapangan di BPS Kota Sukabumi selama satu bulan, dari 14 Agustus hingga 14 September 2025.',
+    experience_bps_highlight_1: 'Merancang desain aplikasi yang responsif, mudah diterapkan, dan siap dilanjutkan ke tahap implementasi.',
+
+    // Certifications
+    certifications_tagline: 'Pelatihan dan sertifikasi',
+    certifications_title: 'Sertifikasi',
+    certifications_intro: 'Sertifikat saya tersedia di folder Google Drive ini.',
+    certifications_link: 'Lihat sertifikat',
 
     // Skill
     skill_tagline: '~keahlian dan tools yang telah saya kuasai~',
@@ -138,8 +204,8 @@ const translations = {
 
     // Contact
     contact_title_accent: 'Hubungi',
-    contact_title_rest: 'Kami',
-    contact_subtitle: 'Hubungi Kami',
+    contact_title_rest: 'Saya',
+    contact_subtitle: 'Hubungi Saya',
     contact_heading: 'Mari Terhubung',
     form_name_label: 'Nama :',
     form_name_placeholder: 'Nama Anda...',
