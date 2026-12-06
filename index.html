@@ -367,12 +367,21 @@
         padding-block: 0.5rem;
         border: 1px solid var(--bg-b);
         position: relative;
+        box-shadow:
+          0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1),
+          inset 0 0 16px var(--accent-shadow),
+          inset 0 0 2px var(--accent);
       }
 
       #navbarDesktop {
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
+      }
+
+      #navbarControls {
+        padding-right: 1rem;
       }
 
       #navbarDesktop li {
@@ -545,7 +554,7 @@
           </a>
         </div>
 
-        <div class="flex items-center gap-4 md:gap-6">
+        <div id="navbarControls" class="flex items-center gap-4 md:gap-6">
           <nav id="navbarDesktop" class="hidden md:flex items-center" aria-label="Primary navigation">
             <ul class="flex items-center">
               <li>
