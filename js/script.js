@@ -3,6 +3,76 @@ const navbarMobile = document.getElementById('navbarMobile');
 const body = document.getElementsByTagName('BODY')[0];
 const projects = document.querySelectorAll('.project-item');
 
+const heroSection = document.getElementById('home');
+const parallaxLayers = heroSection ? heroSection.querySelectorAll('[data-parallax]') : [];
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+let parallaxFrameId = 0;
+
+// Gerak bertingkat pada hero memberi kedalaman saat pengguna menggulir halaman.
+function updateHeroParallax() {
+  parallaxFrameId = 0;
+
+  if (reducedMotionQuery.matches) {
+    parallaxLayers.forEach((layer) => layer.style.removeProperty('--parallax-offset'));
+    return;
+  }
+
+  const heroRect = heroSection.getBoundingClientRect();
+  const scrollDistance = Math.min(Math.max(-heroRect.top, 0), heroSection.offsetHeight);
+
+  parallaxLayers.forEach((layer) => {
+    const speed = Number(layer.dataset.parallax);
+    const maxOffset = Number(layer.dataset.parallaxMax);
+    const offset = Math.min(scrollDistance * speed, maxOffset);
+    layer.style.setProperty('--parallax-offset', `${offset.toFixed(2)}px`);
+  });
+}
+
+function scheduleHeroParallaxUpdate() {
+  if (parallaxFrameId === 0) {
+    parallaxFrameId = window.requestAnimationFrame(updateHeroParallax);
+  }
+}
+
+if (heroSection && parallaxLayers.length > 0) {
+  window.addEventListener('scroll', scheduleHeroParallaxUpdate, { passive: true });
+  window.addEventListener('resize', scheduleHeroParallaxUpdate);
+  reducedMotionQuery.addEventListener('change', scheduleHeroParallaxUpdate);
+  scheduleHeroParallaxUpdate();
+}
+
+const revealTargets = document.querySelectorAll('[data-reveal], #portofolio .project-item');
+
+if (revealTargets.length > 0 && 'IntersectionObserver' in window && !reducedMotionQuery.matches) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      rootMargin: '0px 0px -8% 0px',
+      threshold: 0.12,
+    },
+  );
+
+  revealTargets.forEach((target, index) => {
+    target.style.setProperty('--reveal-delay', `${(index % 3) * 70}ms`);
+
+    const bounds = target.getBoundingClientRect();
+    if (bounds.top < window.innerHeight * 0.92 && bounds.bottom > 0) {
+      target.classList.add('is-revealed');
+    } else {
+      revealObserver.observe(target);
+    }
+  });
+
+  document.documentElement.classList.add('scroll-reveal-ready');
+}
+
 const themeToggleBtn = document.getElementById('themeToggle');
 const themeIcon = document.getElementById('themeIcon');
 const htmlEl = document.documentElement;

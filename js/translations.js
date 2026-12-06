@@ -35,6 +35,8 @@ const translations = {
     filter_all: 'All',
     filter_dinamis: 'Dinamis',
     filter_statis: 'Statis',
+    project_dynamic: 'Dynamic',
+    project_static: 'Static',
     read_more: 'Read More!',
 
     title_port: 'Enhancement of the SukaRobot Academy management system',
@@ -112,6 +114,8 @@ const translations = {
     filter_all: 'Semua',
     filter_dinamis: 'Dinamis',
     filter_statis: 'Statis',
+    project_dynamic: 'Dinamis',
+    project_static: 'Statis',
     read_more: 'Selengkapnya!',
 
     // judul portofolio
