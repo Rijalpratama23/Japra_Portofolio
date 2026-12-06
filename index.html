@@ -355,6 +355,52 @@
         color: var(--accent) !important;
       }
 
+      #site-header {
+        padding-inline: 1rem;
+      }
+
+      #navbarShell {
+        max-width: 64rem;
+        min-height: 4rem;
+        margin: 1.25rem auto;
+        padding-inline: 0.75rem;
+        padding-block: 0.5rem;
+        border: 1px solid var(--bg-b);
+        position: relative;
+      }
+
+      #navbarDesktop {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      #navbarDesktop li {
+        margin-inline: 0.25rem;
+      }
+
+      #navbarDesktop .nav-link {
+        padding: 0.5rem 0.75rem;
+        border-radius: 9999px;
+        white-space: nowrap;
+      }
+
+      #navbarDesktop .nav-link.active:not(.nav-contact-cta) {
+        background-color: var(--bg-b);
+      }
+
+      #navbarDesktop .nav-contact-cta.active {
+        color: var(--accent-contrast) !important;
+      }
+
+      #hamburgerMenu {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+
       #home,
       #about,
       #skill,
@@ -490,8 +536,8 @@
   </head>
   <body class="bg-b transition-colors duration-300">
     <!-- HEADER SECTION -->
-    <header class="fixed top-0 inset-x-0 w-full z-50">
-      <div class="w-full flex justify-between items-center h-20 py-2 px-4 sm:px-10 md:px-20 bg-a accent-border border-b-2 transition-colors duration-300">
+    <header id="site-header" class="fixed top-0 inset-x-0 w-full z-50">
+      <div id="navbarShell" class="w-full flex justify-between items-center rounded-full bg-a shadow-md transition-colors duration-300">
         <div class="w-16 md:w-24 flex justify-center items-center">
           <a href="" class="hover-accent transition-colors duration-300">
             <img src="asset/biru.png" alt="Rijal Logo biru" class="w-12 md:w-20 logo-light" />
@@ -500,22 +546,22 @@
         </div>
 
         <div class="flex items-center gap-4 md:gap-6">
-          <nav class="hidden md:flex justify-center items-center">
-            <ul class="flex">
-              <li class="mx-3 lg:mx-6">
+          <nav id="navbarDesktop" class="hidden md:flex items-center" aria-label="Primary navigation">
+            <ul class="flex items-center">
+              <li>
                 <a href="#home" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="home" data-i18n="nav_home">Home</a>
               </li>
-              <li class="mx-3 lg:mx-6">
+              <li>
                 <a href="#about" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="about" data-i18n="nav_about">About</a>
               </li>
-              <li class="mx-3 lg:mx-6">
+              <li>
                 <a href="#skill" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="skill" data-i18n="nav_skill">Skill</a>
               </li>
-              <li class="mx-3 lg:mx-6">
+              <li>
                 <a href="#portofolio" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="portofolio" data-i18n="nav_portofolio">Portofolio</a>
               </li>
-              <li class="mx-3 lg:mx-6">
-                <a href="#contact" class="nav-link font-bold text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300" data-section="contact" data-i18n="nav_contact">Contact</a>
+              <li>
+                <a href="#contact" class="nav-link nav-contact-cta accent-bg rounded-full px-4 py-2 font-bold text-base lg:text-lg transition-colors duration-300" data-section="contact" data-i18n="nav_contact">Contact</a>
               </li>
             </ul>
           </nav>
@@ -541,12 +587,12 @@
             <i id="themeIcon" class="fa-solid fa-moon text-neutral-800 dark:text-yellow-300 text-sm md:text-base"></i>
           </button>
 
-          <div id="hamburgerMenu" class="hamburger-menu flex md:hidden justify-center items-center">
-            <i class="fa-solid fa-bars font-bold text-lg text-neutral-900 dark:text-white hover-accent transition-colors duration-300 cursor-pointer"></i>
-          </div>
+          <button id="hamburgerMenu" type="button" aria-label="Toggle mobile navigation" aria-controls="navbarMobile" aria-expanded="false" class="hamburger-menu flex md:hidden justify-center items-center rounded-full text-neutral-900 dark:text-white hover-accent transition-colors duration-300 cursor-pointer">
+            <i class="fa-solid fa-bars font-bold text-lg" aria-hidden="true"></i>
+          </button>
         </div>
 
-        <nav id="navbarMobile" class="linknavigasi fixed md:hidden top-1/2 left-0 z-50 shadow-2xl flex-col accent-shadow-hover bg-a w-[220px] rounded-xl transition-transform duration-300 ease-in-out">
+        <nav id="navbarMobile" aria-label="Mobile navigation" class="linknavigasi fixed md:hidden top-1/2 left-0 z-50 shadow-2xl flex-col accent-shadow-hover bg-a w-[220px] rounded-xl transition-transform duration-300 ease-in-out">
           <ul class="block p-5 ml-0">
             <li class="mt-4 lg:mx-6">
               <a href="#home" data-section="home" class="nav-link font-bold flex items-center gap-3 text-neutral-900 dark:text-white text-base lg:text-lg hover-accent transition-colors duration-300"

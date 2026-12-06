@@ -152,25 +152,36 @@ document.addEventListener('DOMContentLoaded', () => {
   setLanguage(currentLang);
 });
 
-// Menangani klik pada hamburger menu
+function closeMobileNav() {
+  navbarMobile.classList.remove('open');
+  body.classList.remove('overflow-hidden');
+  hamburgerMenu.setAttribute('aria-expanded', 'false');
+}
+
 hamburgerMenu.addEventListener('click', (event) => {
   event.stopPropagation();
   const isOpen = navbarMobile.classList.contains('open');
 
   if (isOpen) {
-    navbarMobile.classList.remove('open');
-    body.classList.remove('overflow-hidden');
+    closeMobileNav();
   } else {
     navbarMobile.classList.add('open');
     body.classList.add('overflow-hidden');
+    hamburgerMenu.setAttribute('aria-expanded', 'true');
   }
 });
 
 // Tutup menu ketika klik di luar
 document.addEventListener('click', (event) => {
   if (!navbarMobile.contains(event.target) && !hamburgerMenu.contains(event.target)) {
-    navbarMobile.classList.remove('open');
-    body.classList.remove('overflow-hidden');
+    closeMobileNav();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navbarMobile.classList.contains('open')) {
+    closeMobileNav();
+    hamburgerMenu.focus();
   }
 });
 
@@ -178,8 +189,7 @@ document.addEventListener('click', (event) => {
 const mobileNavLinks = navbarMobile.querySelectorAll('a[href^="#"], a[href="#"]');
 mobileNavLinks.forEach((link) => {
   link.addEventListener('click', () => {
-    navbarMobile.classList.remove('open');
-    body.classList.remove('overflow-hidden');
+    closeMobileNav();
   });
 });
 
