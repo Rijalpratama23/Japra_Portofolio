@@ -11,7 +11,7 @@ Dibuat dari pembacaan `index.html`, `js/script.js`, `js/translations.js`, `outpu
 
 | | |
 |---|---|
-| **Subjek** | Portofolio pribadi Rijal Pratama, frontend developer (Sukabumi, Jawa Barat) |
+| **Subjek** | Portofolio pribadi Rijal Pratama, fullstack developer (Sukabumi, Jawa Barat) |
 | **Stack situs** | HTML statis, Tailwind CSS v4 (CLI), JavaScript vanilla, dua bahasa (ID default, EN), mode terang/gelap |
 | **Pengunjung** | Recruiter/HRD dan hiring manager di Indonesia, calon klien freelance, sesama developer |
 | **Tugas utama** | Dalam 10 detik pengunjung tahu: (1) siapa Rijal dan apa keahliannya, (2) bukti kerja nyata, (3) cara menghubunginya |

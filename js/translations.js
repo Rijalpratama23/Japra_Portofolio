@@ -12,13 +12,13 @@ const translations = {
     // Hero
     hero_greeting: "Hallo I'm Rijal Pratama",
     hero_role_prefix: "I'm a",
-    hero_desc: 'I am a Software Engineering (FrontEnd development). Welcome to my website. all about me/my history can be seen here!',
+    hero_desc: 'I am a Fullstack Developer. Welcome to my website. Learn more about me and my experience here!',
 
     // About
     about_title_accent: 'About',
     about_title_rest: 'Me',
     about_desc:
-      ' Hello, I am Rijal Pratama, a Frontend Developer with 3 years of experience. I have a strong ability to create attractive and functional interfaces. Beyond my solid foundation in HTML, CSS, and JavaScript, I am also proficient with frameworks and technologies such as React.js, Next.js, Laravel, and PHP, and I use Tailwind CSS and Bootstrap 5 to build responsive, modern designs. I am ready to work in a team, and I have a strong desire to keep learning and growing in web development.',
+      'Hello, I am Rijal Pratama, a Fullstack Developer with 3 years of experience building modern web applications. I work across frontend and backend development, with skills in HTML, CSS, JavaScript, React.js, Next.js, Laravel, and PHP, as well as Tailwind CSS and Bootstrap 5. I am ready to work in a team and eager to keep learning and growing in web development.',
     about_download_cv: 'Download CV!',
     sertifications: 'Sertifications!',
 
@@ -89,13 +89,13 @@ const translations = {
     // Hero
     hero_greeting: 'Halo, saya Rijal Pratama',
     hero_role_prefix: 'Saya seorang',
-    hero_desc: 'Saya seorang Software Engineer (FrontEnd Development). Selamat datang di website saya. Semua tentang saya/riwayat saya bisa dilihat di sini!',
+    hero_desc: 'Saya seorang Fullstack Developer. Selamat datang di website saya. Kenali saya dan pengalaman saya lebih lanjut di sini!',
 
     // About
     about_title_accent: 'Tentang',
     about_title_rest: 'Saya',
     about_desc:
-      'Halo, saya Rijal Pratama, seorang Frontend Developer dengan pengalaman 3 tahun. Saya memiliki kemampuan yang kuat dalam membuat antarmuka yang menarik dan fungsional. Selain menguasai dasar HTML, CSS, dan JavaScript, saya juga mahir menggunakan framework dan teknologi seperti React.js, Next.js, Laravel, dan PHP, serta memakai Tailwind CSS dan Bootstrap 5 untuk membangun desain yang responsif dan modern. Saya siap bekerja dalam tim, dan saya memiliki keinginan kuat untuk terus belajar dan berkembang di bidang pengembangan web.',
+      'Halo, saya Rijal Pratama, seorang Fullstack Developer dengan pengalaman 3 tahun dalam membangun aplikasi web modern. Saya mengerjakan pengembangan frontend dan backend, dengan keahlian HTML, CSS, JavaScript, React.js, Next.js, Laravel, dan PHP, serta Tailwind CSS dan Bootstrap 5. Saya siap bekerja dalam tim dan terus belajar serta berkembang di bidang pengembangan web.',
     about_download_cv: 'Unduh CV!',
     sertifications: 'Sertifikat!',
 

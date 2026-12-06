@@ -128,7 +128,7 @@ function restartTypewriter(lang) {
   const myRunId = typewriterRunId;
   if (typewriterTimeoutId) clearTimeout(typewriterTimeoutId);
 
-  const text = lang === 'id' ? 'Pengembang Frontend' : 'Frontend Developer';
+  const text = lang === 'id' ? 'Pengembang Fullstack' : 'Fullstack Developer';
   let charIndex = 0;
   let isDeleting = false;
   const typingSpeed = 120;
