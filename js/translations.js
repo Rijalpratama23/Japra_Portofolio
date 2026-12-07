@@ -89,6 +89,8 @@ const translations = {
     proj_portofolioreact: 'This portfolio is built using React JS and TailwindCSS using the vite package. Suitable for formal portfolios.',
     proj_kopi: 'This application was built using React Js & TailwindCSS, equipped with payment features.',
     proj_studyFlow: 'This app helps students focus better on their studies without distractions for a set period of time.',
+    proj_lemburRasa:
+      'A food catalog website created for a client to market products online and help customers browse the selection and contact the seller. Built with HTML, CSS, JavaScript, and Tailwind CSS.',
 
     // Contact
     contact_title_accent: 'Contact',
@@ -201,6 +203,8 @@ const translations = {
     proj_portofolioreact: 'Portofolio ini dibuat menggunakan React JS dan TailwindCSS dengan package vite. Cocok untuk portofolio formal.',
     proj_kopi: 'Aplikasi website e-commerce untuk kopi, ini dibuat menggunakan React Js & TailwindCSS, dilengkapi dengan fitur pembayaran.',
     proj_studyFlow: 'aplikasi ini membantu pelajar untuk lebih fokus belajar tanpa distraksi selama waktu yang di tentukan',
+    proj_lemburRasa:
+      'Website katalog kuliner Sunda untuk membantu klien memasarkan produknya secara online, sekaligus memudahkan pelanggan melihat pilihan produk dan menghubungi penjual. Dibangun dengan HTML, CSS, JavaScript, dan Tailwind CSS.',
 
     // Contact
     contact_title_accent: 'Hubungi',
